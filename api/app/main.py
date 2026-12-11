@@ -1,9 +1,11 @@
 # Yazar: erenholta (github.com/erenholta) · 2026 · Tüm hakları saklıdır.
 """Güneş Çatı API: ön yüzün çağıramadığı dış servisler (PVGIS) ve hesap motoru."""
 from dataclasses import asdict
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import hesap, pvgis, teklif
@@ -60,3 +62,9 @@ def teklif_iste(istek: teklif.TeklifIstegi, request: Request) -> dict:
         raise HTTPException(status_code=429, detail="Çok fazla talep gönderildi. Bir saat sonra tekrar dene.")
     numara = teklif.kaydet(istek)
     return {"numara": numara, "mesaj": "Talebin alındı. Bölgendeki kurulum firmaları seninle iletişime geçecek."}
+
+
+# Derlenmiş arayüz (web/dist) varsa aynı adresten sunulur: tek komutla, sadece Python ile çalışır.
+_ARAYUZ = Path(__file__).resolve().parents[2] / "web" / "dist"
+if _ARAYUZ.is_dir():
+    app.mount("/", StaticFiles(directory=_ARAYUZ, html=True), name="arayuz")

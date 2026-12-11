@@ -6,7 +6,7 @@ panel sayısını, yıllık üretimi, tasarrufu ve yatırımın kaç yılda geri
 > Rooftop solar estimator for homeowners in Türkiye: find your address, draw your roof on satellite imagery,
 > and get panel count, annual yield, savings and payback period.
 
-**Durum:** geliştirme aşamasında (MVP 3/4: harita, çatı çizimi, PVGIS üretim, finansal hesap, teklif formu ve PDF rapor tamam).
+**Durum:** MVP tamam: harita, çatı çizimi, PVGIS üretim, finansal hesap, teklif formu, PDF rapor.
 
 ## Teknolojiler
 - **Ön yüz:** React 19, TypeScript, Vite, Leaflet, Leaflet-Geoman (çizim), Turf (alan hesabı)
@@ -38,10 +38,15 @@ api/   → FastAPI
 Teklif formu yalnızca ad, cep telefonu, il ve sistem gücünü açık onayla kaydeder; adres ve konum saklanmaz.
 
 ## Çalıştırma
+**Windows (tek tık):** `baslat.bat` – ilk açılışta kütüphaneleri kurar, uygulamayı kendi penceresinde açar.
+Sadece Python 3.11+ gerekir; uygulama yalnızca bu bilgisayarda çalışır (127.0.0.1).
+
+**Geliştirme:**
 ```
 cd api && pip install -r requirements.txt && uvicorn app.main:app --reload
 cd web && npm install && npm run dev
 ```
+Arayüz derlenince (`npm run build`) API aynı adresten arayüzü de sunar.
 
 ## Testler
 ```
