@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import { MapContainer, TileLayer, useMap } from "react-leaflet";
 import type { Koordinat } from "../lib/geometri";
 
+const EN_AZ_CIZIM_YAKINLIGI = 18;
 const UYDU = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
 
 function CizimAraci({ onDegis }: { onDegis: (c: Koordinat[][]) => void }) {
@@ -23,7 +24,12 @@ function CizimAraci({ onDegis }: { onDegis: (c: Koordinat[][]) => void }) {
       drawMarker: false, drawCircleMarker: false, drawPolyline: false, drawRectangle: false,
       drawCircle: false, drawText: false, dragMode: false, cutPolygon: false, rotateMode: false,
     });
-    harita.pm.setPathOptions({ color: "#f59e0b", fillColor: "#fbbf24", fillOpacity: 0.35, weight: 2 });
+    // smoothFactor 0: Leaflet uzaklaşınca çizgileri sadeleştirip küçük çatıların şeklini bozuyordu
+    harita.pm.setPathOptions({ color: "#f59e0b", fillColor: "#fbbf24", fillOpacity: 0.35, weight: 2, smoothFactor: 0 } as L.PathOptions);
+
+    harita.on("pm:drawstart", () => {
+      if (harita.getZoom() < EN_AZ_CIZIM_YAKINLIGI) harita.setView(harita.getCenter(), EN_AZ_CIZIM_YAKINLIGI + 1);
+    });
 
     const yayinla = () => {
       const cokgenler: Koordinat[][] = [];
@@ -43,7 +49,16 @@ function CizimAraci({ onDegis }: { onDegis: (c: Koordinat[][]) => void }) {
     harita.on("pm:remove", yayinla);
 
     // Paneldeki düğmelerden gelen komutlar
-    const cizmeyeBasla = () => harita.pm.enableDraw("Polygon", { snappable: true, continueDrawing: false });
+    const cizmeyeBasla = () => {
+      const basla = () => harita.pm.enableDraw("Polygon", { snappable: true, continueDrawing: false });
+      // Uzaktan çizilen çatı kaba olur; çizime yakın görünümde başlanır
+      if (harita.getZoom() < EN_AZ_CIZIM_YAKINLIGI) {
+        harita.once("zoomend", basla);
+        harita.setView(harita.getCenter(), EN_AZ_CIZIM_YAKINLIGI + 1);
+      } else {
+        basla();
+      }
+    };
     const hepsiniSil = () => {
       harita.pm.disableDraw();
       harita.pm.getGeomanLayers().forEach((k) => k.remove());

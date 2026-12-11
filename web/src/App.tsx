@@ -61,9 +61,9 @@ export default function App() {
             )}
           </div>
           <ol className="ipucu yazdirma-yok">
-            <li>Haritada çatına yakınlaş (fare tekerleği ya da + düğmesi).</li>
+            <li>Adresini seç; harita çatına yakınlaşır. Gerekirse haritayı sürükleyip çatıyı ortala.</li>
             <li>Yukarıdaki düğmeye bas, sonra çatının <b>köşelerine sırayla tıkla</b>.</li>
-            <li>Bitirmek için <b>ilk köşeye tekrar tıkla</b>. Alan hemen hesaplanır.</li>
+            <li>Bitirmek için <b>ilk köşeye tekrar tıkla</b>. Alan hemen hesaplanır. Çizdikten sonra uzaklaşmanda sakınca yok.</li>
           </ol>
           {cokgenler.length === 0 ? (
             <p className="bos">Henüz çatı çizilmedi.</p>
