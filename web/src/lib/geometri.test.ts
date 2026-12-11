@@ -26,3 +26,14 @@ describe("çatı geometrisi", () => {
     expect(catiOzeti([kare, kare]).toplamAlanM2).toBeCloseTo(2 * cokgenAlani(kare), 6);
   });
 });
+
+import { merkez } from "./geometri";
+
+describe("merkez", () => {
+  it("çizim yoksa boş döner", () => expect(merkez([])).toBeNull());
+  it("karenin ortasını bulur", () => {
+    const m = merkez([kare])!;
+    expect(m[0]).toBeCloseTo(enlem + dE / 2, 9);
+    expect(m[1]).toBeCloseTo(boylam + dB / 2, 9);
+  });
+});

@@ -1,9 +1,14 @@
 # Yazar: erenholta (github.com/erenholta) · 2026 · Tüm hakları saklıdır.
 """Güneş Çatı API: ön yüzün çağıramadığı dış servisler (PVGIS) ve hesap motoru."""
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+from dataclasses import asdict
 
-app = FastAPI(title="Güneş Çatı API", version="0.1.0", docs_url="/api/belgeler", openapi_url="/api/openapi.json")
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+from . import hesap, pvgis
+
+app = FastAPI(title="Güneş Çatı API", version="0.2.0", docs_url="/api/belgeler", openapi_url="/api/openapi.json")
 
 app.add_middleware(
     CORSMiddleware,
@@ -13,6 +18,36 @@ app.add_middleware(
 )
 
 
+class HesapIstegi(BaseModel):
+    enlem: float = Field(ge=35.5, le=42.5, description="Türkiye sınırları içinde")
+    boylam: float = Field(ge=25.5, le=45.0)
+    guc_kw: float = Field(gt=0, le=100, description="Kurulu güç (kWp)")
+    egim: float = Field(ge=0, le=90, description="Panel eğimi (derece)")
+    yon: float = Field(ge=-180, le=180, description="0 = güney, -90 = doğu, 90 = batı")
+    aylik_fatura_tl: float = Field(gt=0, le=1_000_000)
+    birim_fiyat_tl: float = Field(default=3.24, gt=0, le=50)
+    fazla_satis_orani: float = Field(default=0.70, ge=0, le=1)
+
+
 @app.get("/api/saglik")
 def saglik() -> dict:
     return {"durum": "hazır", "surum": app.version}
+
+
+@app.post("/api/hesap")
+def hesap_yap(istek: HesapIstegi) -> dict:
+    try:
+        uretim = pvgis.uretim_hesapla(istek.enlem, istek.boylam, istek.guc_kw, istek.egim, istek.yon)
+    except pvgis.PvgisHatasi as e:
+        raise HTTPException(status_code=502, detail=str(e)) from e
+    v = hesap.Varsayimlar(birim_fiyat_tl=istek.birim_fiyat_tl, fazla_satis_orani=istek.fazla_satis_orani)
+    aylik_tuketim = istek.aylik_fatura_tl / istek.birim_fiyat_tl
+    sonuc = hesap.hesapla(istek.guc_kw, uretim.aylik_kwh, aylik_tuketim, v)
+    return {
+        "onerilen_guc_kw": hesap.onerilen_guc(istek.guc_kw, uretim.yillik_kwh, aylik_tuketim),
+        "aylik_uretim_kwh": list(uretim.aylik_kwh),
+        "aylik_tuketim_kwh": aylik_tuketim,
+        **asdict(sonuc),
+        "varsayimlar": asdict(v),
+        "kaynak": "PVGIS 5.3 – Avrupa Komisyonu Ortak Araştırma Merkezi",
+    }

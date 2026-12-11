@@ -36,3 +36,11 @@ export function catiOzeti(cokgenler: Koordinat[][]): CatiOzeti {
     kuruluGucKw: Math.round(panel * PANEL.gucKw * 100) / 100,
   };
 }
+
+/** Çizilen çatıların ağırlık merkezi (hesap bu noktanın güneş verisiyle yapılır). */
+export function merkez(cokgenler: Koordinat[][]): Koordinat | null {
+  const noktalar = cokgenler.flat();
+  if (!noktalar.length) return null;
+  const t = noktalar.reduce(([a, b], [e, bo]) => [a + e, b + bo], [0, 0]);
+  return [t[0] / noktalar.length, t[1] / noktalar.length];
+}

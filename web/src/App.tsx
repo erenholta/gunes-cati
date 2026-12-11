@@ -1,16 +1,42 @@
 // Yazar: erenholta (github.com/erenholta) · 2026 · Tüm hakları saklıdır.
 import { useCallback, useMemo, useState } from "react";
+import { HesapFormu, type FormDegeri } from "./components/HesapFormu";
+import { Sonuc } from "./components/Sonuc";
+import { hesapla, type HesapSonucu } from "./lib/api";
 import { AdresArama } from "./components/AdresArama";
 import { Harita } from "./components/Harita";
-import { catiOzeti, type Koordinat } from "./lib/geometri";
+import { catiOzeti, merkez, type Koordinat } from "./lib/geometri";
 
 const sayi = (n: number, basamak = 0) => n.toLocaleString("tr-TR", { maximumFractionDigits: basamak });
 
 export default function App() {
   const [hedef, setHedef] = useState<[number, number] | null>(null);
   const [cokgenler, setCokgenler] = useState<Koordinat[][]>([]);
-  const onDegis = useCallback((c: Koordinat[][]) => setCokgenler(c), []);
+  const onDegis = useCallback((c: Koordinat[][]) => { setCokgenler(c); setSonuc(null); }, []);
   const ozet = useMemo(() => catiOzeti(cokgenler), [cokgenler]);
+  const [sonuc, setSonuc] = useState<HesapSonucu | null>(null);
+  const [bekliyor, setBekliyor] = useState(false);
+  const [hata, setHata] = useState("");
+
+  const [sonForm, setSonForm] = useState<FormDegeri | null>(null);
+  const [gucKw, setGucKw] = useState(0);
+
+  const hesapYap = async (f: FormDegeri, guc = ozet.kuruluGucKw) => {
+    const m = merkez(cokgenler);
+    if (!m || guc <= 0) return;
+    setSonForm(f); setGucKw(guc);
+    setBekliyor(true); setHata("");
+    try {
+      setSonuc(await hesapla({
+        enlem: m[0], boylam: m[1], guc_kw: guc, egim: f.egim, yon: f.yon,
+        aylik_fatura_tl: f.fatura, birim_fiyat_tl: f.birimFiyat, fazla_satis_orani: f.fazlaOrani,
+      }));
+    } catch (e) {
+      setSonuc(null); setHata((e as Error).message);
+    } finally {
+      setBekliyor(false);
+    }
+  };
 
   return (
     <div className="sayfa">
@@ -46,9 +72,11 @@ export default function App() {
           )}
         </section>
 
-        <section className="sonraki">
+        <section>
           <h2><span>3</span> Üretim ve tasarruf</h2>
-          <p className="bos">Bir sonraki aşamada eklenecek.</p>
+          <HesapFormu onHesapla={(f) => hesapYap(f)} bekliyor={bekliyor} aktif={ozet.panelSayisi > 0 && ozet.toplamAlanM2 <= 3000} />
+          {hata && <p className="uyari">{hata}</p>}
+          {sonuc && <Sonuc s={sonuc} gucKw={gucKw} onOnerilen={(kw) => sonForm && hesapYap(sonForm, kw)} />}
         </section>
       </aside>
       <main>
