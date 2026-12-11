@@ -41,7 +41,9 @@ Teklif formu yalnızca ad, cep telefonu, il ve sistem gücünü açık onayla ka
 **Windows (tek tık):** `baslat.bat` – ilk açılışta kütüphaneleri kurar, uygulamayı kendi penceresinde açar.
 Sadece Python 3.11+ gerekir; uygulama yalnızca bu bilgisayarda çalışır (127.0.0.1).
 
-**Geliştirme:**
+**Geliştirme (Windows, tek tık):** `gelistir.bat` – API'yi ve arayüzü iki pencerede başlatır, değişiklikler anında yansır.
+
+**Geliştirme (elle):**
 ```
 cd api && pip install -r requirements.txt && uvicorn app.main:app --reload
 cd web && npm install && npm run dev
