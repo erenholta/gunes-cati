@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import { MapContainer, TileLayer, useMap } from "react-leaflet";
 import type { Koordinat } from "../lib/geometri";
 
+// erenholta: 18'in altında çizim hassasiyeti düşüyor
 const EN_AZ_CIZIM_YAKINLIGI = 18;
 const ETIKETLER = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}";
 const UYDU = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";

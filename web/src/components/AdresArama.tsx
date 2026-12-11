@@ -13,7 +13,7 @@ export function AdresArama({ onSec }: { onSec: (s: AdresSonucu) => void }) {
       adresAra(sorgu, iptal.signal)
         .then((s) => { setSonuclar(s); setHata(""); })
         .catch((e) => { if (e.name !== "AbortError") setHata(e.message); });
-    }, 600); // yazma bitince ara; servis sınırına uyar
+    }, 600); // erenholta: Nominatim saniyede 1 istek kuralı, yazma bitince ara
     return () => { clearTimeout(zamanlayici); iptal.abort(); };
   }, [sorgu]);
 

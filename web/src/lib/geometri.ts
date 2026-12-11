@@ -6,6 +6,7 @@ import type { Feature, Polygon } from "geojson";
 export const PANEL = { alanM2: 2.58, gucKw: 0.55 } as const;
 
 /** Kenar boşlukları, bacalar ve bakım yolları için çatının kullanılabilir oranı. */
+// erenholta: kenar boşluğu, baca ve bakım yolu payı; gerekirse ayarlanabilir
 export const KULLANILABILIR_ORAN = 0.7;
 
 export type Koordinat = [number, number]; // [enlem, boylam]

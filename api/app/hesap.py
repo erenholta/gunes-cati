@@ -56,6 +56,7 @@ class Sonuc:
     karsilama_orani: float  # üretimin tüketimi karşılama yüzdesi
 
 
+# erenholta: mesken için aylık mahsuplaşma; saatlik modele geçilirse burası değişecek
 def yillik_tasarruf(aylik_uretim: list[float] | tuple[float, ...], aylik_tuketim_kwh: float,
                     v: Varsayimlar) -> tuple[float, float, float]:
     """Aylık mahsuplaşma: (tasarruf TL, tüketime giden kWh, şebekeye satılan kWh)."""
@@ -101,6 +102,7 @@ def hesapla(guc_kw: float, aylik_uretim: list[float] | tuple[float, ...], aylik_
     )
 
 
+# erenholta: %10 pay, kış aylarındaki düşük üretimi dengelemek için
 def onerilen_guc(cati_guc_kw: float, yillik_uretim_kwh: float, aylik_tuketim_kwh: float) -> float:
     """Tüketimi karşılayacak kadar güç (%10 pay ile); çatının alabileceğinden fazla olamaz.
 

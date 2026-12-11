@@ -1,3 +1,4 @@
+// Yazar: erenholta (github.com/erenholta) · 2026 · Tüm hakları saklıdır.
 import { describe, expect, it } from "vitest";
 import { catiOzeti, cokgenAlani, KULLANILABILIR_ORAN, PANEL } from "./geometri";
 

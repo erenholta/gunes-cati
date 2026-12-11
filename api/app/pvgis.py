@@ -54,6 +54,7 @@ def uretim_hesapla(enlem: float, boylam: float, guc_kw: float, egim: float, yon:
     return _onbellekli(round(enlem, 4), round(boylam, 4), round(guc_kw, 2), round(egim), round(yon), istemci)
 
 
+# erenholta: koordinat 4 haneye yuvarlanıyor (~10 m), aynı çatı için servise tekrar gidilmesin
 @lru_cache(maxsize=512)
 def _onbellekli(enlem, boylam, guc_kw, egim, yon, istemci) -> Uretim:
     sahip = istemci is None

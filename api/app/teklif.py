@@ -51,6 +51,7 @@ def _baglan() -> sqlite3.Connection:
     return bag
 
 
+# erenholta: tek sunucu için yeterli; çok sunucuya geçilirse paylaşılan bir sayaç gerekir
 def hiz_siniri_asildi(ip: str, sinir: int = 5, pencere_sn: int = 3600) -> bool:
     simdi = time.time()
     liste = [t for t in _SON_ISTEKLER.get(ip, []) if simdi - t < pencere_sn]
