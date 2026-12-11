@@ -41,7 +41,19 @@ function CizimAraci({ onDegis }: { onDegis: (c: Koordinat[][]) => void }) {
     };
     harita.on("pm:create", katmanDinle);
     harita.on("pm:remove", yayinla);
+
+    // Paneldeki düğmelerden gelen komutlar
+    const cizmeyeBasla = () => harita.pm.enableDraw("Polygon", { snappable: true, continueDrawing: false });
+    const hepsiniSil = () => {
+      harita.pm.disableDraw();
+      harita.pm.getGeomanLayers().forEach((k) => k.remove());
+      yayinla();
+    };
+    window.addEventListener("cati:ciz", cizmeyeBasla);
+    window.addEventListener("cati:sil", hepsiniSil);
     return () => {
+      window.removeEventListener("cati:ciz", cizmeyeBasla);
+      window.removeEventListener("cati:sil", hepsiniSil);
       harita.off("pm:create", katmanDinle);
       harita.off("pm:remove", yayinla);
       harita.pm.removeControls();

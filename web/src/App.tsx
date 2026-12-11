@@ -54,8 +54,17 @@ export default function App() {
 
         <section>
           <h2><span>2</span> Çatını çiz</h2>
-          <p className="ipucu yazdirma-yok">Haritanın solundaki <b>çokgen</b> aracını seç, çatının köşelerine tek tek tıkla,
-            ilk noktaya tıklayarak kapat. Birden fazla çatı parçası çizebilirsin.</p>
+          <div className="cizim-dugmeleri yazdirma-yok">
+            <button type="button" className="ciz" onClick={() => window.dispatchEvent(new Event("cati:ciz"))}>✏️ Çatıyı çizmeye başla</button>
+            {cokgenler.length > 0 && (
+              <button type="button" onClick={() => window.dispatchEvent(new Event("cati:sil"))}>Sil</button>
+            )}
+          </div>
+          <ol className="ipucu yazdirma-yok">
+            <li>Haritada çatına yakınlaş (fare tekerleği ya da + düğmesi).</li>
+            <li>Yukarıdaki düğmeye bas, sonra çatının <b>köşelerine sırayla tıkla</b>.</li>
+            <li>Bitirmek için <b>ilk köşeye tekrar tıkla</b>. Alan hemen hesaplanır.</li>
+          </ol>
           {cokgenler.length === 0 ? (
             <p className="bos">Henüz çatı çizilmedi.</p>
           ) : (
