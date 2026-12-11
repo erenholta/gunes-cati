@@ -16,6 +16,8 @@ panel sayısını, yıllık üretimi, tasarrufu ve yatırımın kaç yılda geri
 
 ## Mimari
 ```
+uygulama.pyw → masaüstü başlatıcı (sunucu + Edge uygulama penceresi, kapanınca temizlik)
+kur.py       → kurulum / kaldırma, kısayollar
 web/   → React + TypeScript arayüz
   src/components/  Harita, adres arama
   src/lib/         geometri (alan → panel → kWp), adres servisi
@@ -38,8 +40,11 @@ api/   → FastAPI
 Teklif formu yalnızca ad, cep telefonu, il ve sistem gücünü açık onayla kaydeder; adres ve konum saklanmaz. Kayıtlar 1 yıl sonra kendiliğinden silinir.
 
 ## Çalıştırma
-**Windows (tek tık):** `baslat.bat` – ilk açılışta kütüphaneleri kurar, uygulamayı kendi penceresinde açar.
-Sadece Python 3.11+ gerekir; uygulama yalnızca bu bilgisayarda çalışır (127.0.0.1).
+**Masaüstü uygulaması (Windows):** `kur.bat` – kütüphaneleri OneDrive dışına kurar, masaüstüne ve Başlat menüsüne
+**Güneş Çatı** simgesi ekler. Simge uygulamayı kendi penceresinde açar; pencere kapanınca arka plandaki sunucu da kapanır.
+Sadece bu bilgisayarda çalışır (127.0.0.1), hesap ya da kayıt gerektirmez. Kaldırmak için `kaldir.bat`.
+
+**Tek seferlik çalıştırma:** `baslat.bat`
 
 **Geliştirme (Windows, tek tık):** `gelistir.bat` – API'yi ve arayüzü iki pencerede başlatır, değişiklikler anında yansır.
 
