@@ -38,3 +38,11 @@ def test_hiz_siniri():
     c = TestClient(app)
     kodlar = [c.post("/api/teklif", json=TEKLIF).status_code for _ in range(6)]
     assert kodlar[:5] == [201] * 5 and kodlar[5] == 429
+
+
+def test_bir_yildan_eski_kayit_silinir():
+    teklif.kaydet(teklif.TeklifIstegi(**TEKLIF))
+    with sqlite3.connect(teklif.VERI_YOLU) as b:
+        b.execute("UPDATE teklif SET zaman = datetime('now', '-400 days')")
+    teklif.kaydet(teklif.TeklifIstegi(**TEKLIF))
+    assert sqlite3.connect(teklif.VERI_YOLU).execute("SELECT COUNT(*) FROM teklif").fetchone()[0] == 1

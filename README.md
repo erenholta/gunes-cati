@@ -11,7 +11,7 @@ panel sayısını, yıllık üretimi, tasarrufu ve yatırımın kaç yılda geri
 ## Teknolojiler
 - **Ön yüz:** React 19, TypeScript, Vite, Leaflet, Leaflet-Geoman (çizim), Turf (alan hesabı)
 - **Arka uç:** Python, FastAPI
-- **Veri:** OpenStreetMap Nominatim (adres), Esri World Imagery (uydu), PVGIS – Avrupa Komisyonu (güneş ışınımı)
+- **Veri:** OpenStreetMap Nominatim (adres), Esri World Imagery + yer adları (uydu), PVGIS – Avrupa Komisyonu (güneş ışınımı)
 - **Test:** Vitest, pytest
 
 ## Mimari
@@ -35,7 +35,7 @@ api/   → FastAPI
 - **Önerilen güç:** Yıllık tüketimin %110'unu karşılayan güç (çatı kapasitesiyle sınırlı).
 
 ## Gizlilik
-Teklif formu yalnızca ad, cep telefonu, il ve sistem gücünü açık onayla kaydeder; adres ve konum saklanmaz.
+Teklif formu yalnızca ad, cep telefonu, il ve sistem gücünü açık onayla kaydeder; adres ve konum saklanmaz. Kayıtlar 1 yıl sonra kendiliğinden silinir.
 
 ## Çalıştırma
 **Windows (tek tık):** `baslat.bat` – ilk açılışta kütüphaneleri kurar, uygulamayı kendi penceresinde açar.

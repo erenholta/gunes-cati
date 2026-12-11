@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 
 from . import hesap, pvgis, teklif
 
-app = FastAPI(title="Güneş Çatı API", version="0.3.0", docs_url="/api/belgeler", openapi_url="/api/openapi.json")
+app = FastAPI(title="Güneş Çatı API", version="0.4.0", docs_url="/api/belgeler", openapi_url="/api/openapi.json")
 
 app.add_middleware(
     CORSMiddleware,

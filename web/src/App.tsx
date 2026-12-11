@@ -84,10 +84,15 @@ export default function App() {
 
         <section>
           <h2><span>3</span> Üretim ve tasarruf</h2>
-          <HesapFormu onHesapla={(f) => hesapYap(f)} bekliyor={bekliyor} aktif={ozet.panelSayisi > 0 && ozet.toplamAlanM2 <= 3000} />
+          <HesapFormu onHesapla={(f) => hesapYap(f)} bekliyor={bekliyor} aktif={ozet.panelSayisi > 0 && ozet.toplamAlanM2 <= 3000}
+            pasifMetni={ozet.toplamAlanM2 > 3000 ? "Çizim çok büyük, çatına yakınlaşıp yeniden çiz" : "Önce çatını çiz"} />
           {hata && <p className="uyari">{hata}</p>}
           {sonuc && <Sonuc s={sonuc} gucKw={gucKw} onOnerilen={(kw) => sonForm && hesapYap(sonForm, kw)} />}
         </section>
+        <footer className="alt yazdirma-yok">
+          Güneş Çatı v0.4 · Veri: PVGIS (Avrupa Komisyonu), Esri, OpenStreetMap ·{" "}
+          <a href="https://github.com/erenholta/gunes-cati" target="_blank" rel="noreferrer">Kaynak kod</a>
+        </footer>
       </aside>
       <main>
         <Harita hedef={hedef} onDegis={onDegis} />

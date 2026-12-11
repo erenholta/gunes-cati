@@ -58,8 +58,13 @@ def hiz_siniri_asildi(ip: str, sinir: int = 5, pencere_sn: int = 3600) -> bool:
     return len(liste) >= sinir
 
 
+SAKLAMA_GUN = 365
+
+
 def kaydet(t: TeklifIstegi) -> int:
     with closing(_baglan()) as bag, bag:
+        # Aydınlatma metnindeki süre: 1 yıldan eski kayıtlar silinir
+        bag.execute("DELETE FROM teklif WHERE zaman < datetime('now', ?)", (f"-{SAKLAMA_GUN} days",))
         imlec = bag.execute(
             "INSERT INTO teklif (ad, telefon, il, guc_kw, yillik_uretim_kwh) VALUES (?, ?, ?, ?, ?)",
             (t.ad.strip(), t.telefon, t.il.strip(), t.guc_kw, t.yillik_uretim_kwh),

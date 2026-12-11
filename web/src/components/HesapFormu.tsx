@@ -16,8 +16,8 @@ export interface FormDegeri {
 
 export const VARSAYILAN: FormDegeri = { yon: 0, egim: 30, fatura: 1500, birimFiyat: 3.24, fazlaOrani: 0.7 };
 
-export function HesapFormu({ onHesapla, bekliyor, aktif }: {
-  onHesapla: (f: FormDegeri) => void; bekliyor: boolean; aktif: boolean;
+export function HesapFormu({ onHesapla, bekliyor, aktif, pasifMetni = "Önce çatını çiz" }: {
+  onHesapla: (f: FormDegeri) => void; bekliyor: boolean; aktif: boolean; pasifMetni?: string;
 }) {
   const [f, setF] = useState<FormDegeri>(VARSAYILAN);
   const degis = <K extends keyof FormDegeri>(k: K, v: FormDegeri[K]) => setF((o) => ({ ...o, [k]: v }));
@@ -48,7 +48,7 @@ export function HesapFormu({ onHesapla, bekliyor, aktif }: {
         </label>
       </details>
       <button className="ana" disabled={!aktif || bekliyor}>
-        {bekliyor ? "Hesaplanıyor…" : aktif ? "Hesapla" : "Önce çatını çiz"}
+        {bekliyor ? "Hesaplanıyor…" : aktif ? "Hesapla" : pasifMetni}
       </button>
     </form>
   );

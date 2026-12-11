@@ -57,11 +57,16 @@ def uretim_hesapla(enlem: float, boylam: float, guc_kw: float, egim: float, yon:
 @lru_cache(maxsize=512)
 def _onbellekli(enlem, boylam, guc_kw, egim, yon, istemci) -> Uretim:
     sahip = istemci is None
-    istemci = istemci or httpx.Client(timeout=20)
+    istemci = istemci or httpx.Client(timeout=25, headers={"User-Agent": "GunesCati/0.3 (github.com/erenholta/gunes-cati)"})
     try:
-        yanit = istemci.get(PVGIS_URL, params=_istek_parametreleri(enlem, boylam, guc_kw, egim, yon))
-    except httpx.HTTPError as e:
-        raise PvgisHatasi("Güneş verisi servisine ulaşılamadı. Biraz sonra tekrar dene.") from e
+        yanit = None
+        for deneme in range(2):  # geçici ağ hatasında bir kez daha dener
+            try:
+                yanit = istemci.get(PVGIS_URL, params=_istek_parametreleri(enlem, boylam, guc_kw, egim, yon))
+                break
+            except httpx.HTTPError as e:
+                if deneme == 1:
+                    raise PvgisHatasi("Güneş verisi servisine ulaşılamadı. İnternet bağlantını kontrol edip tekrar dene.") from e
     finally:
         if sahip:
             istemci.close()

@@ -9,6 +9,7 @@ import { MapContainer, TileLayer, useMap } from "react-leaflet";
 import type { Koordinat } from "../lib/geometri";
 
 const EN_AZ_CIZIM_YAKINLIGI = 18;
+const ETIKETLER = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}";
 const UYDU = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
 
 function CizimAraci({ onDegis }: { onDegis: (c: Koordinat[][]) => void }) {
@@ -88,7 +89,8 @@ export function Harita({ hedef, onDegis }: { hedef: [number, number] | null; onD
   return (
     <MapContainer center={[38.7205, 35.4826]} zoom={13} maxZoom={21} className="harita">
       <TileLayer url={UYDU} maxNativeZoom={19} maxZoom={21}
-        attribution="Uydu görüntüsü © Esri, Maxar, Earthstar Geographics" />
+        attribution="Uydu görüntüsü © Esri, Maxar, Earthstar Geographics · Adres arama © OpenStreetMap katkıcıları" />
+      <TileLayer url={ETIKETLER} maxNativeZoom={19} maxZoom={21} opacity={0.9} />
       <CizimAraci onDegis={onDegis} />
       <Odak hedef={hedef} />
     </MapContainer>

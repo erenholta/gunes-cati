@@ -88,3 +88,5 @@ h3 { font-size: .92rem; margin: 18px 0 8px; }
 .cizim-dugmeleri button { padding: 10px 14px; border: 1px solid var(--cizgi); background: #fff; border-radius: 10px; cursor: pointer; font-size: .9rem; }
 .cizim-dugmeleri button.ciz { flex: 1; background: var(--vurgu); border-color: var(--vurgu); color: #fff; font-weight: 600; }
 ol.ipucu { padding-left: 18px; } ol.ipucu li { margin-bottom: 4px; }
+.alt { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--cizgi); font-size: .72rem; color: var(--soluk); line-height: 1.5; }
+.alt a { color: var(--vurgu-koyu); }
