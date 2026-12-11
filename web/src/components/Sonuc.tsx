@@ -1,5 +1,6 @@
 // Yazar: erenholta (github.com/erenholta) · 2026 · Tüm hakları saklıdır.
 import type { HesapSonucu } from "../lib/api";
+import { TeklifFormu } from "./TeklifFormu";
 
 const AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
 const tl = (n: number) => n >= 1_000_000
@@ -50,10 +51,14 @@ export function Sonuc({ s, gucKw, onOnerilen }: { s: HesapSonucu; gucKw: number;
         <div className="etiketler">{AYLAR.map((a) => <span key={a}>{a}</span>)}</div>
       </div>
 
+      <div className="eylemler yazdirma-yok">
+        <button type="button" onClick={() => window.print()}>📄 Raporu indir (PDF)</button>
+      </div>
       <p className="not">
         Tahmindir, teklif değildir. Fiyatlar 2026 piyasa aralığıdır (bataryasız). Fazla üretim, aylık mahsuplaşma ile
         tarife fiyatının altında bir fiyattan şebekeye satılır. Güneş verisi: {s.kaynak}.
       </p>
+      <div className="yazdirma-yok"><TeklifFormu gucKw={gucKw} yillikUretim={s.yillik_uretim_kwh} /></div>
     </div>
   );
 }

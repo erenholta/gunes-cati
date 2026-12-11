@@ -40,3 +40,28 @@ export async function hesapla(istek: HesapIstegi, sinyal?: AbortSignal): Promise
   }
   return yanit.json();
 }
+
+export interface TeklifIstegi {
+  ad: string;
+  telefon: string;
+  il: string;
+  guc_kw: number;
+  yillik_uretim_kwh: number;
+  kvkk_onay: boolean;
+}
+
+export async function teklifGonder(t: TeklifIstegi): Promise<string> {
+  const yanit = await fetch("/api/teklif", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(t),
+  });
+  const govde = await yanit.json().catch(() => ({}));
+  if (!yanit.ok) {
+    const d = govde.detail;
+    // Doğrulama hatalarında ilk mesajı göster
+    const mesaj = typeof d === "string" ? d : Array.isArray(d) ? String(d[0]?.msg ?? "").replace(/^Value error, /, "") : "";
+    throw new Error(mesaj || "Talep gönderilemedi.");
+  }
+  return govde.mesaj as string;
+}

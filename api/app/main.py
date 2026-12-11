@@ -2,13 +2,13 @@
 """Güneş Çatı API: ön yüzün çağıramadığı dış servisler (PVGIS) ve hesap motoru."""
 from dataclasses import asdict
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from . import hesap, pvgis
+from . import hesap, pvgis, teklif
 
-app = FastAPI(title="Güneş Çatı API", version="0.2.0", docs_url="/api/belgeler", openapi_url="/api/openapi.json")
+app = FastAPI(title="Güneş Çatı API", version="0.3.0", docs_url="/api/belgeler", openapi_url="/api/openapi.json")
 
 app.add_middleware(
     CORSMiddleware,
@@ -51,3 +51,12 @@ def hesap_yap(istek: HesapIstegi) -> dict:
         "varsayimlar": asdict(v),
         "kaynak": "PVGIS 5.3 – Avrupa Komisyonu Ortak Araştırma Merkezi",
     }
+
+
+@app.post("/api/teklif", status_code=201)
+def teklif_iste(istek: teklif.TeklifIstegi, request: Request) -> dict:
+    ip = request.client.host if request.client else "bilinmiyor"
+    if teklif.hiz_siniri_asildi(ip):
+        raise HTTPException(status_code=429, detail="Çok fazla talep gönderildi. Bir saat sonra tekrar dene.")
+    numara = teklif.kaydet(istek)
+    return {"numara": numara, "mesaj": "Talebin alındı. Bölgendeki kurulum firmaları seninle iletişime geçecek."}

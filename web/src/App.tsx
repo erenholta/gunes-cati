@@ -42,18 +42,19 @@ export default function App() {
     <div className="sayfa">
       <aside className="panel">
         <header>
+          <p className="rapor-basligi">Güneş Çatı – Çatı güneş enerjisi ön hesap raporu · {new Date().toLocaleDateString("tr-TR")}</p>
           <h1>☀️ Güneş Çatı</h1>
           <p>Çatına güneş paneli koysan ne kadar elektrik üretir, kaç yılda kendini öder?</p>
         </header>
 
-        <section>
+        <section className="yazdirma-yok">
           <h2><span>1</span> Adresini bul</h2>
           <AdresArama onSec={(s) => setHedef([s.enlem, s.boylam])} />
         </section>
 
         <section>
           <h2><span>2</span> Çatını çiz</h2>
-          <p className="ipucu">Haritanın solundaki <b>çokgen</b> aracını seç, çatının köşelerine tek tek tıkla,
+          <p className="ipucu yazdirma-yok">Haritanın solundaki <b>çokgen</b> aracını seç, çatının köşelerine tek tek tıkla,
             ilk noktaya tıklayarak kapat. Birden fazla çatı parçası çizebilirsin.</p>
           {cokgenler.length === 0 ? (
             <p className="bos">Henüz çatı çizilmedi.</p>

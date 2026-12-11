@@ -6,7 +6,7 @@ panel sayısını, yıllık üretimi, tasarrufu ve yatırımın kaç yılda geri
 > Rooftop solar estimator for homeowners in Türkiye: find your address, draw your roof on satellite imagery,
 > and get panel count, annual yield, savings and payback period.
 
-**Durum:** geliştirme aşamasında (MVP 2/4: harita, çatı çizimi, PVGIS üretim ve finansal hesap tamam).
+**Durum:** geliştirme aşamasında (MVP 3/4: harita, çatı çizimi, PVGIS üretim, finansal hesap, teklif formu ve PDF rapor tamam).
 
 ## Teknolojiler
 - **Ön yüz:** React 19, TypeScript, Vite, Leaflet, Leaflet-Geoman (çizim), Turf (alan hesabı)
@@ -23,7 +23,8 @@ web/   → React + TypeScript arayüz
 api/   → FastAPI
   app/pvgis.py     PVGIS istemcisi (önbellek, hata yönetimi)
   app/hesap.py     maliyet aralığı, aylık mahsuplaşma, geri ödeme, önerilen güç
-  app/main.py      /api/hesap uç noktası (girdi doğrulama)
+  app/teklif.py    teklif talepleri (KVKK onayı zorunlu, SQLite, kötüye kullanım sınırı)
+  app/main.py      /api/hesap, /api/teklif uç noktaları (girdi doğrulama)
 ```
 
 ## Hesap yöntemi
@@ -32,6 +33,9 @@ api/   → FastAPI
 - **Tasarruf:** Mesken aylık mahsuplaşması; ay içinde tüketimi aşan üretim tarifenin altında bir oranla satılır.
 - **Geri ödeme ve 25 yıllık kazanç:** Yılda %0,5 panel verim kaybı ile.
 - **Önerilen güç:** Yıllık tüketimin %110'unu karşılayan güç (çatı kapasitesiyle sınırlı).
+
+## Gizlilik
+Teklif formu yalnızca ad, cep telefonu, il ve sistem gücünü açık onayla kaydeder; adres ve konum saklanmaz.
 
 ## Çalıştırma
 ```

@@ -23,7 +23,7 @@ export function HesapFormu({ onHesapla, bekliyor, aktif }: {
   const degis = <K extends keyof FormDegeri>(k: K, v: FormDegeri[K]) => setF((o) => ({ ...o, [k]: v }));
 
   return (
-    <form className="form" onSubmit={(e) => { e.preventDefault(); onHesapla(f); }}>
+    <form className="form yazdirma-yok" onSubmit={(e) => { e.preventDefault(); onHesapla(f); }}>
       <label>Çatının baktığı yön
         <div className="secenekler">
           {YONLER.map((y) => (

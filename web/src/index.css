@@ -31,10 +31,6 @@ h2 span { display: inline-grid; place-items: center; width: 26px; height: 26px; 
 .ozet dd { margin: 2px 0 0; font-size: 1.15rem; font-weight: 600; }
 .sonraki { opacity: .55; }
 main, .harita { height: 100%; width: 100%; }
-@media (max-width: 800px) {
-  .sayfa { grid-template-columns: 1fr; grid-template-rows: auto 60dvh; height: auto; }
-  .panel { border-right: 0; }
-}
 .uyari { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; border-radius: 10px; padding: 8px 12px; font-size: .85rem; margin: 0 0 10px; }
 .form { display: grid; gap: 14px; }
 .form label { display: grid; gap: 6px; font-size: .88rem; font-weight: 500; }
@@ -63,3 +59,28 @@ h3 { font-size: .92rem; margin: 18px 0 8px; }
 .oneri { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 10px; padding: 10px 12px; font-size: .85rem; line-height: 1.5; margin-bottom: 12px; }
 .oneri button { display: block; margin-top: 8px; padding: 6px 10px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; cursor: pointer; font-size: .82rem; }
 .sistem { font-size: .88rem; margin: 0 0 10px; }
+.eylemler { margin-top: 14px; }
+.eylemler button { padding: 9px 12px; border: 1px solid var(--cizgi); background: #fff; border-radius: 8px; cursor: pointer; font-size: .88rem; }
+.teklif { margin-top: 18px; padding: 16px; border: 1px solid var(--cizgi); border-radius: 12px; background: #fafafa; }
+.teklif h3 { margin: 0; }
+.teklif input:not([type]) { padding: 9px 11px; border: 1px solid var(--cizgi); border-radius: 8px; font-size: .95rem; }
+.onay { grid-template-columns: auto 1fr !important; align-items: start; font-weight: 400 !important; font-size: .8rem !important; line-height: 1.45; }
+.onay details { margin-top: 4px; color: var(--soluk); }
+.basari { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 10px; padding: 12px; margin-top: 16px; }
+.rapor-basligi { display: none; }
+
+@media (max-width: 800px) {
+  .sayfa { grid-template-columns: 1fr; grid-template-rows: 55dvh auto; height: auto; }
+  main { order: -1; position: sticky; top: 0; z-index: 500; }
+  .panel { padding: 18px; }
+}
+
+@media print {
+  .sayfa { display: block; height: auto; }
+  main, .yazdirma-yok, .leaflet-control-container { display: none !important; }
+  .panel { overflow: visible; border: 0; padding: 0; max-width: 640px; }
+  .rapor-basligi { display: block; font-size: .8rem; color: #475569; margin: 0 0 8px; }
+  section { break-inside: avoid; }
+  .cubuk { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ozet div { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
