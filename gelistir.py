@@ -44,6 +44,13 @@ def main() -> None:
     if not npm:
         raise SystemExit("Node.js (npm) bulunamadı. nodejs.org adresinden LTS sürümünü kur, bilgisayarı yeniden başlat.")
     yaz(f"npm: {npm}")
+    node = shutil.which("node")
+    if node:
+        surum = subprocess.run([node, "-v"], capture_output=True, text=True).stdout.strip()
+        yaz(f"node: {surum}")
+        ana, ara = (int(x) for x in surum.lstrip("v").split(".")[:2])
+        if (ana, ara) < (20, 19):
+            raise SystemExit(f"Node.js {surum} eski. Arayüz için en az 20.19 gerekiyor: nodejs.org adresinden LTS sürümünü kur.")
 
     if not VENV_PY.exists():
         yaz("Python sanal ortamı oluşturuluyor (OneDrive dışında)...")
@@ -60,7 +67,9 @@ def main() -> None:
     subprocess.Popen([str(VENV_PY), "-m", "uvicorn", "app.main:app", "--reload", "--host", "127.0.0.1", "--port", "8000"],
                      cwd=KOK / "api", creationflags=YENI_PENCERE)
     yaz("Arayüz başlatılıyor: http://localhost:5173")
-    subprocess.Popen([npm, "run", "dev", "--", "--open"], cwd=web, creationflags=YENI_PENCERE)
+    # cmd /k: arayüz sunucusu hata verirse pencere kapanmaz, hata okunabilir
+    komut = ["cmd", "/k", npm, "run", "dev", "--", "--open"] if WINDOWS else [npm, "run", "dev", "--", "--open"]
+    subprocess.Popen(komut, cwd=web, creationflags=YENI_PENCERE)
     yaz("Hazır. İki yeni pencere açıldı; kapatmak için onları kapat.")
 
 
