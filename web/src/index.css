@@ -90,3 +90,7 @@ h3 { font-size: .92rem; margin: 18px 0 8px; }
 ol.ipucu { padding-left: 18px; } ol.ipucu li { margin-bottom: 4px; }
 .alt { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--cizgi); font-size: .72rem; color: var(--soluk); line-height: 1.5; }
 .alt a { color: var(--vurgu-koyu); }
+.adres input { padding-right: 38px; }
+.temizle { position: absolute; right: 6px; top: 6px; width: 30px; height: 30px; border: 0; border-radius: 50%;
+  background: #f1f5f9; color: #475569; font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.temizle:hover { background: #e2e8f0; color: var(--metin); }

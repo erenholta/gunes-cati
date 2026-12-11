@@ -25,6 +25,10 @@ export function AdresArama({ onSec }: { onSec: (s: AdresSonucu) => void }) {
         placeholder="Adres, mahalle ya da sokak yaz…"
         aria-label="Adres ara"
       />
+      {sorgu && (
+        <button type="button" className="temizle" aria-label="Adresi temizle" title="Temizle"
+          onClick={() => { setSorgu(""); setSonuclar([]); setHata(""); }}>×</button>
+      )}
       {hata && <p className="hata">{hata}</p>}
       {sonuclar.length > 0 && (
         <ul className="sonuclar">
